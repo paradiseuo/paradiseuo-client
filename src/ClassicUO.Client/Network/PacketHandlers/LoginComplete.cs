@@ -45,6 +45,9 @@ internal static class LoginComplete
             if (gumps != null)
                 foreach (Gump gump in gumps)
                     UIManager.Add(gump);
+
+            if (ProfileManager.IsNewProfile)
+                StarterGumps.Create(world);
         }
     }
 }

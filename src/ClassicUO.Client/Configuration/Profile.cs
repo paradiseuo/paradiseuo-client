@@ -263,7 +263,7 @@ namespace ClassicUO.Configuration
         public int PlayerConstantAlpha { get; set => SetProperty(ref field, value); } = 100;
 
         // tooltip
-        public bool UseTooltip { get; set => SetProperty(ref field, value); } = true;
+        public bool UseTooltip { get; set => SetProperty(ref field, value); } = false;
         public ushort TooltipTextHue { get; set => SetProperty(ref field, value); } = 0xFFFF;
         public int TooltipDelayBeforeDisplay { get; set => SetProperty(ref field, value); } = 250;
         public int TooltipDisplayZoom { get; set => SetProperty(ref field, value); } = 100;
@@ -271,10 +271,10 @@ namespace ClassicUO.Configuration
         public byte TooltipFont { get; set => SetProperty(ref field, value); } = 1;
 
         // movements
-        public bool EnablePathfind { get; set => SetProperty(ref field, value); } = true;
+        public bool EnablePathfind { get; set => SetProperty(ref field, value); } = false;
         public bool UseShiftToPathfind { get; set => SetProperty(ref field, value); }
         public bool PathfindSingleClick { get; set => SetProperty(ref field, value); }
-        public bool AlwaysRun { get; set => SetProperty(ref field, value); } = true;
+        public bool AlwaysRun { get; set => SetProperty(ref field, value); } = false;
         public bool AlwaysRunUnlessHidden { get; set => SetProperty(ref field, value); } = true;
         public bool HoldDownKeyTab { get; set => SetProperty(ref field, value); }
         public bool HoldShiftForContext { get; set => SetProperty(ref field, value); } = false;
@@ -299,7 +299,7 @@ namespace ClassicUO.Configuration
         public bool UseColoredLights { get; set => SetProperty(ref field, value); } = true;
         public bool UseDarkNights { get; set => SetProperty(ref field, value); }
         public int CloseHealthBarType { get; set => SetProperty(ref field, value); } = 2; // 0 = none, 1 == not exists, 2 == is dead
-        public bool ActivateChatAfterEnter { get; set => SetProperty(ref field, value); }
+        public bool ActivateChatAfterEnter { get; set => SetProperty(ref field, value); } = true;
         public bool ActivateChatAdditionalButtons { get; set => SetProperty(ref field, value); } = true;
         public bool ActivateChatShiftEnterSupport { get; set => SetProperty(ref field, value); } = true;
         public bool UseObjectsFading { get; set => SetProperty(ref field, value); } = true;
@@ -320,7 +320,7 @@ namespace ClassicUO.Configuration
         public bool AutoOpenDoors { get; set => SetProperty(ref field, value); } = true;
         public bool BlockDoorMovement { get; set => SetProperty(ref field, value); } = true;
         public bool SmoothDoors { get; set => SetProperty(ref field, value); } = true;
-        public bool AutoOpenCorpses { get; set => SetProperty(ref field, value); } = true;
+        public bool AutoOpenCorpses { get; set => SetProperty(ref field, value); } = false;
         public int AutoOpenCorpseRange { get; set => SetProperty(ref field, value); } = 2;
         public int CorpseOpenOptions { get; set => SetProperty(ref field, value); } = 3;
         public bool AutoOpenOwnCorpse { get; set => SetProperty(ref field, value); } = true;
@@ -354,7 +354,7 @@ namespace ClassicUO.Configuration
         public bool ShowHealCureButtonsFriends { get; set => SetProperty(ref field, value); }
         public bool ShowHealCureButtonsPets { get; set => SetProperty(ref field, value); } = true;
 
-        public bool ShowInfoBar { get; set => SetProperty(ref field, value); }
+        public bool ShowInfoBar { get; set => SetProperty(ref field, value); } = true;
         public int InfoBarHighlightType { get; set => SetProperty(ref field, value); } // 0 = text colour changes, 1 = underline
 
         public bool CounterBarEnabled { get; set => SetProperty(ref field, value); }
@@ -595,7 +595,7 @@ namespace ClassicUO.Configuration
         public ushort DamageHueLastAttck { get; set => SetProperty(ref field, value); } = 0x1F;
         public ushort DamageHueOther { get; set => SetProperty(ref field, value); } = 0x0021;
 
-        public bool ShowDPS { get; set => SetProperty(ref field, value); } = true;
+        public bool ShowDPS { get; set => SetProperty(ref field, value); } = false;
         #endregion
 
         #region GridHighlightingProps
@@ -700,7 +700,7 @@ namespace ClassicUO.Configuration
 
         public bool UseModernShopGump { get; set => SetProperty(ref field, value); } = false;
 
-        public int MaxJournalEntries { get; set => SetProperty(ref field, value); } = 250;
+        public int MaxJournalEntries { get; set => SetProperty(ref field, value); } = 1000;
         public int MaxSoundEntries { get; set => SetProperty(ref field, value); } = 250;
         public bool HideJournalBorder { get; set => SetProperty(ref field, value); } = false;
         public bool JournalTransparencyWhenInactive { get; set => SetProperty(ref field, value); } = false;
