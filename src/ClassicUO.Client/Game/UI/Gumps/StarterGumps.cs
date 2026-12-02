@@ -17,6 +17,9 @@ internal static class StarterGumps
     /// <summary>Gap between the bottom of the window and the starter action bar.</summary>
     private const int ACTION_BAR_BOTTOM_MARGIN = 60;
 
+    /// <summary>Wider than a normal new bar, for extra room and so the configure hint in its name fits.</summary>
+    private const int ACTION_BAR_COLUMNS = 8;
+
     /// <summary>Creates the starter windows that are not already open. Call after the saved gumps are restored.</summary>
     /// <param name="world">The world the windows belong to.</param>
     public static void Create(World world)
@@ -26,7 +29,11 @@ internal static class StarterGumps
 
         if (UIManager.GetGump<ActionBarGump>() == null)
         {
-            ActionBarGump bar = ActionBarGump.Create(world, TazLang.Get("actionbar_defaultname", "Action Bar"));
+            ActionBarGump bar = ActionBarGump.Create(
+                world,
+                TazLang.Get("actionbar_startername", "Action Bar - Right Click to Configure"),
+                ACTION_BAR_COLUMNS
+            );
             bar.X = (ScaleHelper.LogicalWindowWidth - bar.Width) / 2;
             bar.Y = ScaleHelper.LogicalWindowHeight - bar.Height - ACTION_BAR_BOTTOM_MARGIN;
             bar.SetInScreen();

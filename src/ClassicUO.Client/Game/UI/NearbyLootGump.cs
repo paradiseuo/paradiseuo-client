@@ -70,7 +70,7 @@ namespace ClassicUO.Game.UI
             Add(_alphaBg = new AlphaBlendControl() { Width = Width, Height = Height });
 
             Control c;
-            c = TextBox.GetOne("Nearby corpse loot", Assets.TrueTypeLoader.EMBEDDED_FONT, 24, Color.OrangeRed, TextBox.RTLOptions.DefaultCentered(WIDTH));
+            c = TextBox.GetOne("Nearby Loot", Assets.TrueTypeLoader.EMBEDDED_FONT, 24, Color.OrangeRed, TextBox.RTLOptions.DefaultCentered(WIDTH));
             c.AcceptMouseInput = false;
             Add(c);
 

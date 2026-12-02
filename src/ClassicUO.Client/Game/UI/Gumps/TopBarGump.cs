@@ -137,7 +137,7 @@ namespace ClassicUO.Game.UI.Gumps
                 };
             }
 
-            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_looting", "Looting"), () => UIManager.Add(new NearbyLootGump(World)));
+            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_loothelper", "Loot Helper"), () => UIManager.Add(new NearbyLootGump(World)));
             AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_actionbars", "Action Bars"), () =>
             {
                 new PromptPopupWindow(
