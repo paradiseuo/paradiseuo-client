@@ -59,9 +59,6 @@ namespace ClassicUO.Game.UI.Gumps
                 new[] { 1, (int) Buttons.Paperdoll },
                 new[] { 1, (int) Buttons.Inventory },
                 new[] { 1, (int) Buttons.Journal },
-                new[] { 0, (int) Buttons.Chat },
-                new[] { 1, (int) Buttons.WorldMap },
-                new[] { 1, (int) Buttons.UOStore },
             };
 
             ClilocLoader cliloc = Client.Game.UO.FileManager.Clilocs;
@@ -71,12 +68,7 @@ namespace ClassicUO.Game.UI.Gumps
                 cliloc.GetString(3000133, TazLang.Get("paperdoll")),
                 cliloc.GetString(3000431, TazLang.Get("inventory")),
                 cliloc.GetString(3000129, TazLang.Get("journal")),
-                cliloc.GetString(3000131, TazLang.Get("chat")),
-                StringHelper.CapitalizeAllWords(cliloc.GetString(1015233, TazLang.Get("world_map"))),
-                cliloc.GetString(1158008, TazLang.Get("uostore")),
             };
-
-            bool hasUOStore = Client.Game.UO.Version >= ClientVersion.CV_706400;
 
             ResizePic background;
 
@@ -98,11 +90,6 @@ namespace ClassicUO.Game.UI.Gumps
 
             for (int i = 0; i < textTable.Length; i++)
             {
-                if (!hasUOStore && i >= (int)Buttons.UOStore)
-                {
-                    break;
-                }
-
                 ushort graphic = (ushort)(textTable[i][0] != 0 ? 0x098D : 0x098B);
 
                 RighClickableButton button = new RighClickableButton(
@@ -150,50 +137,25 @@ namespace ClassicUO.Game.UI.Gumps
                 };
             }
 
-            RighClickableButton assistant;
-            Add(assistant = new(998877,
-                0x098D,
-                0x098D,
-                0x098D,
-                TazLang.Get("topbargump_assistant", "Assistant"),
-                1,
-                true,
-                0,
-                0x0036
-            )
+            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_looting", "Looting"), () => UIManager.Add(new NearbyLootGump(World)));
+            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_actionbars", "Action Bars"), () =>
             {
-                ButtonAction = ButtonAction.Activate,
-                X = startX,
-                Y = 1,
-                FontCenter = true
-            }, 1);
-            assistant.MouseUp += (s, e) =>
-            {
-                AssistantWindow.Show();
-            };
-            startX += largeWidth + 1;
-
-            RighClickableButton lscript;
-            Add(lscript = new(998877,
-                0x098D,
-                0x098D,
-                0x098D,
-                TazLang.Get("topbargump_legionscript", "Legion Script"),
-                1,
-                true,
-                0,
-                0x0036
-            )
-            {
-                ButtonAction = ButtonAction.Activate,
-                X = startX,
-                Y = 1,
-                FontCenter = true
-            }, 1);
-            lscript.MouseUp += (s, e) => {
-                MyraWindows.ScriptManagerWindow.Show();
-            };
-            startX += largeWidth + 1;
+                new PromptPopupWindow(
+                    TazLang.Get("actionbar_newtitle", "New action bar"),
+                    TazLang.Get("actionbar_newmessage", "Name for the new action bar:"),
+                    name => ActionBarGump.Create(world, name),
+                    TazLang.Get("uicommons_create", "Create"),
+                    TazLang.Get("uicommons_cancel", "Cancel")
+                );
+            });
+            AddActionButton(
+                ref startX,
+                largeWidth,
+                StringHelper.CapitalizeAllWords(cliloc.GetString(1015233, TazLang.Get("world_map"))),
+                () => GameActions.OpenWorldMap(World)
+            );
+            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_assistant", "Assistant"), AssistantWindow.Show);
+            AddActionButton(ref startX, largeWidth, TazLang.Get("topbargump_legionscript", "Legion Script"), MyraWindows.ScriptManagerWindow.Show);
 
             RighClickableButton moreMenu;
             Add
@@ -270,23 +232,9 @@ namespace ClassicUO.Game.UI.Gumps
 
             moreMenu.ContextMenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_radarmap", "Radar Map"), () => { GameActions.OpenMiniMap(World); }));
 
-            var actionBarsMenu = new ContextMenuItemEntry(TazLang.Get("topbargump_actionbars", "Action Bars"));
-            actionBarsMenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_addactionbar", "Add action bar"), () =>
-            {
-                new PromptPopupWindow(
-                    TazLang.Get("actionbar_newtitle", "New action bar"),
-                    TazLang.Get("actionbar_newmessage", "Name for the new action bar:"),
-                    name => ActionBarGump.Create(world, name),
-                    TazLang.Get("uicommons_create", "Create"),
-                    TazLang.Get("uicommons_cancel", "Cancel")
-                );
-            }));
-            moreMenu.ContextMenu.Add(actionBarsMenu);
-
             var submenu = new ContextMenuItemEntry(TazLang.Get("topbargump_tools", "Tools"));
             submenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_spellquickcast", "Spell quick cast"), () => { UIManager.Add(new SpellQuickSearch(World, 200, 200, (sp) => {if (sp != null) GameActions.CastSpell(sp.ID);})); }));
             submenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_openboatcontrol", "Open boat control"), () => { UIManager.Add(new BoatControl(World) { X = 200, Y = 200 }); }));
-            submenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_nearbyloot", "Nearby loot"), () => { UIManager.Add(new NearbyLootGump(World)); }));
             submenu.Add(new ContextMenuItemEntry(TazLang.Get("healthbarcollector_title", "Healthbar Collector"), () => { UIManager.Add(new HealthbarCollectorGump(World) { X = 100, Y = 100 }); }));
             submenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_gumppositions", "Gump Positions"), MyraWindows.GumpPositionManagerWindow.Show));
             submenu.Add(new ContextMenuItemEntry(TazLang.Get("topbargump_xmleditor", "XML Gump Editor"), () => XmlGumpEditorWindow.Show(World)));
@@ -360,6 +308,29 @@ namespace ClassicUO.Game.UI.Gumps
         }
 
         public bool IsMinimized { get; private set; }
+
+        /// <summary>Adds a full-width bar button at <paramref name="startX"/> that runs <paramref name="onClick"/>, then advances <paramref name="startX"/>.</summary>
+        /// <param name="startX">Left edge for the new button; moved past it on return.</param>
+        /// <param name="width">Width of the large button graphic.</param>
+        /// <param name="text">Button label.</param>
+        /// <param name="onClick">Action run when the button is clicked.</param>
+        private void AddActionButton(ref int startX, int width, string text, System.Action onClick)
+        {
+            var button = new RighClickableButton(998877, 0x098D, 0x098D, 0x098D, text, 1, true, 0, 0x0036)
+            {
+                ButtonAction = ButtonAction.Activate,
+                X = startX,
+                Y = 1,
+                FontCenter = true
+            };
+            button.MouseUp += (s, e) =>
+            {
+                if (e.Button == MouseButtonType.Left)
+                    onClick();
+            };
+            Add(button, 1);
+            startX += width + 1;
+        }
 
         public void RefreshXmlGumps()
         {
@@ -477,23 +448,6 @@ namespace ClassicUO.Game.UI.Gumps
 
                     break;
 
-                case Buttons.Chat:
-                    GameActions.OpenChat(World);
-
-                    break;
-
-                case Buttons.UOStore:
-                    if (Client.Game.UO.Version >= ClientVersion.CV_706400)
-                    {
-                        AsyncNetClient.Socket.Send_OpenUOStore();
-                    }
-
-                    break;
-
-                case Buttons.WorldMap:
-                    GameActions.OpenWorldMap(World);
-
-                    break;
             }
         }
 
