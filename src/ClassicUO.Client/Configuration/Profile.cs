@@ -187,12 +187,12 @@ namespace ClassicUO.Configuration
         public bool UseVerticalStatusGump { get; set => SetProperty(ref field, value); }
         public bool StatusGumpBarMutuallyExclusive { get; set => SetProperty(ref field, value); } = true;
         public int BackpackStyle { get; set => SetProperty(ref field, value); }
-        public bool HighlightGameObjects { get; set => SetProperty(ref field, value); }
+        public bool HighlightGameObjects { get; set => SetProperty(ref field, value); } = true;
         public bool HighlightMobilesByParalize { get; set => SetProperty(ref field, value); } = true;
         public bool HighlightMobilesByPoisoned { get; set => SetProperty(ref field, value); } = true;
         public bool HighlightMobilesByInvul { get; set => SetProperty(ref field, value); } = true;
         public bool ShowMobilesHP { get; set => SetProperty(ref field, value); }
-        public bool ShowTargetIndicator { get; set => SetProperty(ref field, value); }
+        public bool ShowTargetIndicator { get; set => SetProperty(ref field, value); } = true;
         public bool AutoAvoidObstacules { get; set => SetProperty(ref field, value); } = true;
         public int MobileHPType { get; set => SetProperty(ref field, value); }     // 0 = %, 1 = line, 2 = both
         public int MobileHPShowWhen { get; set => SetProperty(ref field, value); } // 0 = Always, 1 - <100%
@@ -285,7 +285,7 @@ namespace ClassicUO.Configuration
         [JsonConverter(typeof(Point2Converter))] public Point ContainerDefaultPosition { get; set => SetProperty(ref field, value); } = new Point(24, 24);
         [JsonConverter(typeof(Point2Converter))] public Point GameWindowPosition { get; set => SetProperty(ref field, value); } = new Point(10, 10);
         public bool GameWindowLock { get; set => SetProperty(ref field, value); }
-        public bool GameWindowFullSize { get; set => SetProperty(ref field, value); }
+        public bool GameWindowFullSize { get; set => SetProperty(ref field, value); } = true;
         public bool WindowBorderless { get; set => SetProperty(ref field, value); } = false;
         public bool BorderlessWindow { get; set => SetProperty(ref field, value); } = false;
         [JsonConverter(typeof(Point2Converter))] public Point GameWindowSize { get; set => SetProperty(ref field, value); } = new Point(800, 680);
@@ -352,7 +352,7 @@ namespace ClassicUO.Configuration
         public bool UsePartyHealthBars { get; set => SetProperty(ref field, value); } = true;
         public bool ShowHealCureButtonsAllHealthbars { get; set => SetProperty(ref field, value); }
         public bool ShowHealCureButtonsFriends { get; set => SetProperty(ref field, value); }
-        public bool ShowHealCureButtonsPets { get; set => SetProperty(ref field, value); } = true;
+        public bool ShowHealCureButtonsPets { get; set => SetProperty(ref field, value); } = false;
 
         public bool ShowInfoBar { get; set => SetProperty(ref field, value); } = true;
         public int InfoBarHighlightType { get; set => SetProperty(ref field, value); } // 0 = text colour changes, 1 = underline
@@ -413,21 +413,21 @@ namespace ClassicUO.Configuration
 
         public bool ScaleItemsInsideContainers { get; set => SetProperty(ref field, value); }
 
-        public bool DoubleClickToLootInsideContainers { get; set => SetProperty(ref field, value); }
+        public bool DoubleClickToLootInsideContainers { get; set => SetProperty(ref field, value); } = true;
 
         public bool UseLargeContainerGumps { get; set => SetProperty(ref field, value); }
 
-        public bool RelativeDragAndDropItems { get; set => SetProperty(ref field, value); }
+        public bool RelativeDragAndDropItems { get; set => SetProperty(ref field, value); } = true;
 
         public bool HighlightContainerWhenSelected { get; set => SetProperty(ref field, value); }
 
         public bool UseNewTargetSystem { get; set => SetProperty(ref field, value); } = true;
         public bool UseKrEquipUnequipPacket { get; set => SetProperty(ref field, value); }
-        public bool ShowHouseContent { get; set => SetProperty(ref field, value); }
+        public bool ShowHouseContent { get; set => SetProperty(ref field, value); } = true;
         public bool SaveHealthbars { get; set => SetProperty(ref field, value); }
         public bool TextFading { get; set => SetProperty(ref field, value); } = true;
 
-        public bool UseSmoothBoatMovement { get; set => SetProperty(ref field, value); }
+        public bool UseSmoothBoatMovement { get; set => SetProperty(ref field, value); } = true;
 
         public bool IgnoreStaminaCheck { get; set => SetProperty(ref field, value); }
 
@@ -539,8 +539,8 @@ namespace ClassicUO.Configuration
             get;
             set => SetProperty(ref field, Math.Clamp(value, (byte)1, (byte)10));
         } = 5;
-        public bool GridEnableContPreview { get; set => SetProperty(ref field, value); } = true;
-        public int Grid_BorderStyle { get; set => SetProperty(ref field, value); } = 0;
+        public bool GridEnableContPreview { get; set => SetProperty(ref field, value); } = false;
+        public int Grid_BorderStyle { get; set => SetProperty(ref field, value); } = 3; // BorderStyle.Style3
         public int Grid_DefaultColumns { get; set => SetProperty(ref field, value); } = 5;
         public int Grid_DefaultRows { get; set => SetProperty(ref field, value); } = 5;
         public bool Grid_UseContainerHue { get; set => SetProperty(ref field, value); } = false;

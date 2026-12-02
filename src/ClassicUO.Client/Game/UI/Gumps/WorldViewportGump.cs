@@ -113,12 +113,7 @@ namespace ClassicUO.Game.UI.Gumps
                 LegionScripting.LegionScripting.DownloadApiPy();
             }
 
-            if (Settings.GlobalSettings.FPS < GameController.SupportedRefreshRate)
-            {
-                _userNotifications ??= new();
-                _userNotifications.Add(($"Your monitor supports {GameController.SupportedRefreshRate} fps, but you currently have your fps limited to {Settings.GlobalSettings.FPS}. " +
-                                        $"To update this type -syncfps", Constants.HUE_ERROR));
-            }
+            SyncFpsOnce();
 
             if (FileSystemHelper.IsPathWithin(Settings.GlobalSettings.ResolvedUltimaOnlineDirectory, CUOEnviroment.ExecutablePath))
             {
@@ -139,6 +134,28 @@ namespace ClassicUO.Game.UI.Gumps
                 };
                 timer.Start();
             }
+        }
+
+        /// <summary>
+        /// On an install's first login, raises the fps cap to the monitor's refresh rate. Runs only once,
+        /// so a cap the player lowers later is kept.
+        /// </summary>
+        private void SyncFpsOnce()
+        {
+            if (ProfileManager.GlobalSettings.FpsAutoSynced)
+                return;
+
+            ProfileManager.GlobalSettings.FpsAutoSynced = true;
+
+            if (Settings.GlobalSettings.FPS >= GameController.SupportedRefreshRate)
+                return;
+
+            Settings.GlobalSettings.FPS = GameController.SupportedRefreshRate;
+            Settings.GlobalSettings.Save();
+            Client.Game.SetRefreshRate(Settings.GlobalSettings.FPS);
+
+            _userNotifications ??= [];
+            _userNotifications.Add(($"FPS limit set to {Settings.GlobalSettings.FPS} to match your monitor.", Constants.HUE_SUCCESS));
         }
 
         private void SetCorruptFileWarnings()

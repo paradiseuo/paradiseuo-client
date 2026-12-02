@@ -49,8 +49,11 @@ namespace ClassicUO.Configuration
         public int MusicVolume { get; set => SetProperty(ref field, value); } = 50;
         public bool EnableFootstepsSound { get; set => SetProperty(ref field, value); } = true;
         public bool EnableRainSound { get; set => SetProperty(ref field, value); } = true;
-        public bool EnableCombatMusic { get; set => SetProperty(ref field, value); } = true;
+        public bool EnableCombatMusic { get; set => SetProperty(ref field, value); } = false;
         public bool ReproduceSoundsInBackground { get; set => SetProperty(ref field, value); }
+
+        /// <summary>Whether the fps cap has been matched to the monitor once on this install. Machine-wide.</summary>
+        public bool FpsAutoSynced { get; set => SetProperty(ref field, value); }
 
         /// <summary>Sound IDs the player has muted via the sound filter UI. Machine-wide.</summary>
         public HashSet<int> FilteredSounds { get; set => SetProperty(ref field, value); } = new HashSet<int>();

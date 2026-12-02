@@ -141,7 +141,11 @@ namespace ClassicUO.Game.UI.Gumps
         }
 
         /// <summary>Creates a new action bar from the profile's counter layout and adds it to the UI.</summary>
-        public static ActionBarGump Create(World world, string name)
+        /// <param name="world">The world the bar belongs to.</param>
+        /// <param name="name">The bar's name; blank uses the default name.</param>
+        /// <param name="columns">Number of cells in the bar's single row.</param>
+        /// <returns>The new bar, already added to the UI.</returns>
+        public static ActionBarGump Create(World world, string name, int columns = 5)
         {
             Profile profile = ProfileManager.CurrentProfile;
 
@@ -151,7 +155,7 @@ namespace ClassicUO.Game.UI.Gumps
                 if (gui is ActionBarGump)
                     offset++;
 
-            var bar = new ActionBarGump(world, 200 + offset * 12, 200 + offset * 12, profile.CounterBarCellSize, 1, 5, name);
+            var bar = new ActionBarGump(world, 200 + offset * 12, 200 + offset * 12, profile.CounterBarCellSize, 1, columns, name);
             UIManager.Add(bar);
             return bar;
         }
