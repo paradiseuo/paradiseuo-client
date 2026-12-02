@@ -12,10 +12,8 @@ env:
   CUO_OUTPUT_PATH: 'build/dist'
   CUO_PROJECT_PATH: "src/ClassicUO.Client/ClassicUO.Client.csproj"
   TAG_NAME: "TazUO-AutoBuild"
-  RELEASE_LINK: "https://github.com/bittiez/TazUO/releases/latest"
   UPLOAD_BODY: |
-    These are built automatically on the main branch.
-    These are modern dotnet builds of TazUO, they do not support plugins. For plugin support see the Legacy releases.
+    Built automatically from the main branch. Players should install and update through the ParadiseUO Launcher.
   UPLOAD_MAKELATEST: true
   UPLOAD_PRERELEASE: false
 
@@ -23,6 +21,9 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
   NUGET_XMLDOC_MODE: skip
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -83,23 +84,6 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10
-
-      - name: Inject Crash WebHook
-        shell: bash
-        env:
-          CRASH_WEBHOOK: ${{ secrets.CRASH_WEBHOOK }}
-        run: |
-          PY="$(command -v python3 || command -v python)"
-          "$PY" - <<'PYEOF'
-          import os
-          path = "src/ClassicUO.Client/Game/Managers/CrashReporter.cs"
-          with open(path) as f:
-              content = f.read()
-          old = 'public string WebHook { get; set; } = @"";'
-          new = 'public string WebHook { get; set; } = @"' + os.environ.get("CRASH_WEBHOOK", "") + '";'
-          assert old in content, "WebHook placeholder not found"
-          open(path, "w").write(content.replace(old, new))
-          PYEOF
 
       - name: Build executable
         run: dotnet publish ${{ env.CUO_PROJECT_PATH }} -c Release -o ${{ env.CUO_OUTPUT_PATH }} -r ${{ matrix.rid }}
@@ -234,18 +218,3 @@ jobs:
           prerelease: ${{ env.UPLOAD_PRERELEASE }}
           tag: ${{ env.TAG_NAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Discord Github Updates
-        uses: tsickert/discord-webhook@v7.0.0
-        continue-on-error: true
-        with:
-          webhook-url: ${{ secrets.DISCORDWEBHOOK }}
-          content: |
-            # v${{ needs.build.outputs.version }} is available for [${{ env.TAG_NAME }}].
-
-            [Download here](<${{ env.RELEASE_LINK }}>)
-            Or use the [launcher](<https://github.com/bittiez/TUO-Launcher/releases/latest>)
-
-            # Release notes
-            `These are automatically generated`
-            ${{ needs.build.outputs.release_notes }}

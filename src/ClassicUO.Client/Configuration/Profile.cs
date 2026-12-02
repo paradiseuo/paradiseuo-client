@@ -852,7 +852,7 @@ namespace ClassicUO.Configuration
         [Obsolete("Remove after 10/12/26")]
         public bool UseWASDInsteadArrowKeys { get; set => SetProperty(ref field, value); }
         public int NearbyLootGumpHeight { get; set => SetProperty(ref field, value); } = 550;
-        public bool ForceTooltipsOnOldClients { get; set => SetProperty(ref field, value); } = true;
+        public bool ForceTooltipsOnOldClients { get; set => SetProperty(ref field, value); } = false;
         public bool NearbyLootOpensHumanCorpses { get; set => SetProperty(ref field, value); }
         [Obsolete("Remove after 10/12/26")]
         public ushort TurnDelay { get; set => SetProperty(ref field, value); } = 80;
@@ -1570,11 +1570,6 @@ namespace ClassicUO.Configuration
                     var smw = new ScriptManagerWindow();
                     smw.Load(xml);
                     UIManager.Add(smw);
-                    break;
-                case "ClassicUO.Game.UI.MyraWindows.PollsWindow":
-                    var polls = new PollsWindow();
-                    polls.Load(xml);
-                    UIManager.Add(polls);
                     break;
             }
         }

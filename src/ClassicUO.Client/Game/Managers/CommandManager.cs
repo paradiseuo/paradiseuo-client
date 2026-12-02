@@ -136,7 +136,6 @@ namespace ClassicUO.Game.Managers
                 }
             });
 
-            Register("version", s => { UIManager.Add(new VersionHistory(_world)); });
             Register("rain", s => { _world.Weather.Generate(WeatherType.WT_RAIN, 30, 75); });
 
             Register("marktile", s =>
