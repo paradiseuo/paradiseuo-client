@@ -1023,8 +1023,8 @@ namespace ClassicUO.LegionScripting
 
                                     <!-- Reference game assemblies for API IntelliSense -->
                                     <ItemGroup>
-                                      <Reference Include="TazUO">
-                                        <HintPath>../TazUO.dll</HintPath>
+                                      <Reference Include="ParadiseUO">
+                                        <HintPath>../ParadiseUO.dll</HintPath>
                                         <Private>false</Private>
                                       </Reference>
                                       <Reference Include="FNA">
