@@ -210,7 +210,7 @@ internal static class JsonSaveConflictReport
         html.Append(
             """
             <div class="note">
-            <p><strong>Nothing has been changed yet.</strong> Choose a version in the TazUO prompt. In the table
+            <p><strong>Nothing has been changed yet.</strong> Choose a version in the ParadiseUO prompt. In the table
             below, the left column is the file on disk and the right column is this session; in the line diff,
             red lines are only on disk and green lines are only in this session.</p>
             <p>Keeping this session's version moves the disk copy into the backups folder first, so neither
@@ -529,7 +529,7 @@ internal static class JsonSaveConflictReport
         foreach (char invalid in Path.GetInvalidFileNameChars())
             stem = stem.Replace(invalid, '_');
 
-        return $"TazUO_SaveConflict_{stem}_{DateTime.Now:yyyyMMdd_HHmmss}.html";
+        return $"ParadiseUO_SaveConflict_{stem}_{DateTime.Now:yyyyMMdd_HHmmss}.html";
     }
 
     private static string FormatTime(DateTime utc) =>

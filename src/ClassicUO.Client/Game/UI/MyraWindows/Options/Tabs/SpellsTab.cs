@@ -88,7 +88,7 @@ public static class SpellsTab
                 TazLang.Get("uicommons_download"),
                 TazLang.Get("uicommons_cancel"),
                 null,
-                "https://github.com/PlayTazUO/TazUO/raw/refs/heads/dev/src/ClassicUO.Client/Game/Managers/DefaultSpellIndicatorConfig.json"
+                "https://github.com/paradiseuo/paradiseuo-client/raw/refs/heads/main/src/ClassicUO.Client/Game/Managers/DefaultSpellIndicatorConfig.json"
             ) { X = (ScaleHelper.LogicalWindowWidth >> 1) - 50, Y = (ScaleHelper.LogicalWindowHeight >> 1) - 50 }
         );
 
