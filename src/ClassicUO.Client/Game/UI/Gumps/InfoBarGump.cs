@@ -16,8 +16,17 @@ namespace ClassicUO.Game.UI.Gumps
     {
         private readonly AlphaBlendControl _background;
 
+        // Matches the Profile.InfoBarSize default. A bar still at this size has never been sized by the
+        // player, so it is fitted to its contents once they are known.
+        private static readonly Point UnsizedDefault = new Point(400, 20);
+
+        // Gives up waiting for every item to show data after this many refreshes (about 2 seconds).
+        private const int MAX_FIT_ATTEMPTS = 8;
+
         private readonly List<InfoBarControl> _infobarControls = new List<InfoBarControl>();
         private long _refreshTime;
+        private bool _fitToContentPending;
+        private int _fitAttempts;
 
         public override bool IsLocked => _isLocked;
 
@@ -37,6 +46,7 @@ namespace ClassicUO.Game.UI.Gumps
 
             ResetItems();
 
+            _fitToContentPending = ProfileManager.CurrentProfile.InfoBarSize == UnsizedDefault;
         }
 
         public override GumpType GumpType => GumpType.InfoBar;
@@ -91,6 +101,10 @@ namespace ClassicUO.Game.UI.Gumps
 
                     x += c.Width + 8;
                 }
+
+                if (_fitToContentPending)
+                    TryFitToContent();
+
                 ProfileManager.CurrentProfile.InfoBarLocked = IsLocked;
             }
 
@@ -98,6 +112,32 @@ namespace ClassicUO.Game.UI.Gumps
 
             _background.Width = Width - 8;
             _background.Height = Height - 8;
+        }
+
+        /// <summary>
+        /// Resizes the bar to hold every item on one row. Waits until each item shows its data, since
+        /// the data text sets the item's width; after <see cref="MAX_FIT_ATTEMPTS"/> it fits anyway.
+        /// </summary>
+        private void TryFitToContent()
+        {
+            _fitAttempts++;
+
+            if (!_infobarControls.TrueForAll(c => c.HasData) && _fitAttempts < MAX_FIT_ATTEMPTS)
+                return;
+
+            _fitToContentPending = false;
+
+            // Mirrors the layout in Update: items start at x = 6 and are spaced 8 apart.
+            int width = 6, height = 0;
+
+            foreach (InfoBarControl c in _infobarControls)
+            {
+                width += c.Width + 8;
+                height = System.Math.Max(height, c.Height);
+            }
+
+            // The extra 16 leaves room for values that grow a digit later (e.g. 99/100 to 100/100).
+            ResizeWindow(new Point(width + 18, height + 12));
         }
 
         public override void OnResize()
@@ -151,6 +191,9 @@ namespace ClassicUO.Game.UI.Gumps
         }
 
         public string Text => _label.Text;
+
+        /// <summary>Whether the data text has been filled in, so <see cref="Control.Width"/> includes it.</summary>
+        public bool HasData => _data != null && !_data.IsDisposed && !string.IsNullOrEmpty(_data.Text);
         public InfoBarVars Var { get; }
 
         public ushort Hue { get; }
