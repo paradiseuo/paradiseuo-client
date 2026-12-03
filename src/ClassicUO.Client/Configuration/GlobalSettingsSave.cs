@@ -61,7 +61,11 @@ namespace ClassicUO.Configuration
         /// <summary>Music IDs the player has muted via the music filter UI. Machine-wide.</summary>
         public HashSet<int> FilteredMusic { get; set => SetProperty(ref field, value); } = new HashSet<int>();
 
-        public bool UseWASDInsteadArrowKeys { get; set => SetProperty(ref field, value); }
+        /// <summary>
+        /// When true, WASD moves the character instead of the arrow keys, and chat needs Enter before typing.
+        /// Machine-wide.
+        /// </summary>
+        public bool UseWASDInsteadArrowKeys { get; set => SetProperty(ref field, value); } = true;
         public bool SingleClickIconUse { get; set => SetProperty(ref field, value); }
 
         /// <summary>

@@ -276,6 +276,12 @@ namespace ClassicUO.Configuration
         public bool PathfindSingleClick { get; set => SetProperty(ref field, value); }
         public bool AlwaysRun { get; set => SetProperty(ref field, value); } = false;
         public bool AlwaysRunUnlessHidden { get; set => SetProperty(ref field, value); } = true;
+
+        /// <summary>
+        /// When true, moving with the movement keys (WASD or the arrow keys) runs instead of walking. Mouse movement
+        /// still walks or runs by cursor distance. <see cref="AlwaysRunUnlessHidden"/> and low stamina still force a walk.
+        /// </summary>
+        public bool RunWithMovementKeys { get; set => SetProperty(ref field, value); } = true;
         public bool HoldDownKeyTab { get; set => SetProperty(ref field, value); }
         public bool HoldShiftForContext { get; set => SetProperty(ref field, value); } = false;
         public bool HoldShiftToSplitStack { get; set => SetProperty(ref field, value); } = false;
