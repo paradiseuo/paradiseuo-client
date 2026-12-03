@@ -5,6 +5,8 @@ All notable changes to the ParadiseUO client are recorded here.
 ## 12/03/26
 * ***Change:*** The launcher no longer shows seasonal snow and pumpkins
 * ***Change:*** The launcher installs client updates automatically, and existing installs are switched on once
+* ***New:*** "Run with movement keys" makes WASD and the arrow keys run, while the mouse still walks near the character. It is on by default
+* ***Change:*** WASD movement is on by default for new installs
 
 ## 12/02/26
 * ***Change:*** TazUO branding, links, polls, and the version history popup are removed
