@@ -1,17 +1,11 @@
 name: Build-Test
 
+# Pushes to any branch are built and tested, so a pull request shows its result before it is merged.
+# Only main triggers a release (TUO-Deploy listens for Build-Test on main).
 on:
   push:
     branches:
-      - main
-    paths-ignore:
-      - '**/build-release.yml'
-      - 'appveyor.yml'
-      - '**/README.md'
-  pull_request:
-    branches:
-      - main
-    types: [opened, synchronize, labeled]
+      - '**'
     paths-ignore:
       - '**/build-release.yml'
       - 'appveyor.yml'
@@ -25,7 +19,6 @@ env:
 
 jobs:
   build:
-    if: contains( github.event.pull_request.labels.*.name, 'run-ci') || github.event_name == 'push'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -34,7 +27,7 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       with:
-        ref: ${{ github.event.pull_request.head.sha || github.ref }}
+        ref: ${{ github.ref }}
 
     - name: Get submodules
       run: |
