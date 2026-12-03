@@ -1,9 +1,11 @@
 name: Build-Test
 
+# Pushes to any branch are built and tested, so a pull request shows its result before it is merged.
+# Only main triggers a release (TUO-Deploy listens for Build-Test on main).
 on:
   push:
     branches:
-      - main
+      - '**'
     paths-ignore:
       - '**/build-release.yml'
       - 'appveyor.yml'
