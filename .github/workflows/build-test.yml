@@ -10,6 +10,7 @@ on:
       - '**/build-release.yml'
       - 'appveyor.yml'
       - '**/README.md'
+      - '**/CHANGELOG.md'
 
 env:
   DOTNET_NOLOGO: false
