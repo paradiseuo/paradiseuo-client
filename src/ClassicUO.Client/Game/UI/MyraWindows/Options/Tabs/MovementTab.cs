@@ -28,14 +28,29 @@ public static class MovementTab
                     search: new SearchMetadata(TazLang.Get("mog_movementtab_pathfinding_singleclickpathfind"), Keywords: [TazLang.Get("mog_kw_pathfinding"), TazLang.Get("mog_kw_click")])
                 )
             ).WithSearch(new SearchMetadata(TazLang.Get("mog_movementtab_label"), Tags: [TazLang.Get("mog_kw_movement")], Keywords: [TazLang.Get("mog_kw_pathfinding")])),
-            OptionsUi.CheckBoxGroup(
-                new PropertyBinder(new Accessor<bool>(() => profile.AlwaysRun), TazLang.Get("mog_movementtab_running_alwaysrun")),
+            // Walk while hidden applies to every kind of running, so it sits beside the run toggles, not under one.
+            OptionsUi.VisualContainer(
+                new VisualContainerProps { LabelText = TazLang.Get("mog_movementtab_running_label") },
+                Option.Checkbox(
+                    TazLang.Get("mog_movementtab_running_alwaysrun"),
+                    new Accessor<bool>(() => profile.AlwaysRun),
+                    search: new SearchMetadata(TazLang.Get("mog_movementtab_running_alwaysrun"), Keywords: [TazLang.Get("mog_kw_run")])
+                ),
+                Option.Checkbox(
+                    TazLang.Get("mog_movementtab_running_movementkeys"),
+                    new Accessor<bool>(() => profile.RunWithMovementKeys),
+                    search: new SearchMetadata(
+                        TazLang.Get("mog_movementtab_running_movementkeys"),
+                        Keywords: [TazLang.Get("mog_kw_run"), TazLang.Get("mog_kw_wasd"), TazLang.Get("mog_kw_keyboard")]
+                    )
+                ),
                 Option.Checkbox(
                     TazLang.Get("mog_movementtab_running_rununlesshidden"),
                     new Accessor<bool>(() => profile.AlwaysRunUnlessHidden),
                     search: new SearchMetadata(TazLang.Get("mog_movementtab_running_rununlesshidden"), Keywords: [TazLang.Get("mog_kw_run"), TazLang.Get("mog_kw_hidden")])
                 )
-            ).WithSearch(new SearchMetadata(TazLang.Get("mog_movementtab_label"), Tags: [TazLang.Get("mog_kw_movement")], Keywords: [TazLang.Get("mog_kw_run")])),
+            ).AsSearchGroup()
+             .WithSearch(new SearchMetadata(TazLang.Get("mog_movementtab_label"), Tags: [TazLang.Get("mog_kw_movement")], Keywords: [TazLang.Get("mog_kw_run")])),
             OptionsUi.CheckBoxGroup(
                 new PropertyBinder(new Accessor<bool>(() => profile.AutoOpenDoors), TazLang.Get("mog_movementtab_doors_autoopendoors")),
                 Option.Checkbox(

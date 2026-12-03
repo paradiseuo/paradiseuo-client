@@ -1182,7 +1182,7 @@ namespace ClassicUO.Game.Scenes
 
                     if (!_world.Player.Pathfinder.AutoWalking)
                     {
-                        _world.Player.Walk(dir, currentProfile.AlwaysRun);
+                        _world.Player.Walk(dir, currentProfile.RunWithMovementKeys);
                     }
                 }
             }
