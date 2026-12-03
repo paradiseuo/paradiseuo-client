@@ -100,6 +100,26 @@ jobs:
         run: |
           echo "$VERSION" > "${{ env.CUO_OUTPUT_PATH }}/v.txt"
 
+      - name: Check out map markers
+        uses: actions/checkout@v6
+        with:
+          repository: paradiseuo/paradiseuo-markers
+          path: markers-src
+
+      # Only the top-level .map files and MapIcons ship; subfolders such as Disabled are left out.
+      # manifest.txt lists every bundled file so the client can delete ones a later release drops.
+      - name: Bundle map markers
+        shell: bash
+        run: |
+          dest="${{ env.CUO_OUTPUT_PATH }}/Data/Client/ParadiseMarkers"
+          mkdir -p "$dest/MapIcons"
+          find markers-src -maxdepth 1 -type f -iname '*.map' -exec cp {} "$dest/" \;
+          if [ -d markers-src/MapIcons ]; then
+            find markers-src/MapIcons -maxdepth 1 -type f -exec cp {} "$dest/MapIcons/" \;
+          fi
+          (cd "$dest" && find . -type f ! -name manifest.txt | cut -c3- | sort > manifest.txt)
+          echo "Bundled $(wc -l < "$dest/manifest.txt") marker files"
+
       - name: Zip all builds
         shell: bash
         run: |
