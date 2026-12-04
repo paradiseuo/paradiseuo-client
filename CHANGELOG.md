@@ -2,6 +2,9 @@
 All notable changes to the ParadiseUO client are recorded here.
 
 ---
+## 12/04/26
+* ***Change:*** When a launcher update is out, the Play button turns into Update Launcher, then Restart Launcher. With Auto install updates on, the update downloads by itself
+
 ## 12/03/26
 * ***Change:*** The launcher no longer shows seasonal snow and pumpkins
 * ***Change:*** The launcher installs client updates automatically, and existing installs are switched on once
