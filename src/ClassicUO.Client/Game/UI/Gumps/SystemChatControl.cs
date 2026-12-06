@@ -434,11 +434,6 @@ namespace ClassicUO.Game.UI.Gumps
 
                             break;
 
-                        case ',' when _gump.World.ChatManager.ChatIsEnabled == ChatStatus.Enabled:
-                            Mode = ChatMode.UOChat;
-
-                            break;
-
 
                         case ':' when TextBoxControl.Text.Length > 1 && TextBoxControl.Text[1] == ' ':
                             Mode = ChatMode.Emote;

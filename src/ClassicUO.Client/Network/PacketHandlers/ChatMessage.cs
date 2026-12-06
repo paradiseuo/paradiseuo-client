@@ -36,13 +36,10 @@ internal static class ChatMessage
                 break;
 
             case 0x03EB: // display enter username window
-                world.ChatManager.ChatIsEnabled = ChatStatus.EnabledUserRequest;
-
                 break;
 
             case 0x03EC: // close chat
                 world.ChatManager.Clear();
-                world.ChatManager.ChatIsEnabled = ChatStatus.Disabled;
 
                 UIManager.GetGump<ChatWindow>()?.Dispose();
 
@@ -51,8 +48,6 @@ internal static class ChatMessage
             case 0x03ED: // username accepted, display chat
                 p.Skip(4);
                 string username = p.ReadUnicodeBE();
-                world.ChatManager.ChatIsEnabled = ChatStatus.Enabled;
-                AsyncNetClient.Socket.Send_ChatJoinCommand("General");
 
                 break;
 

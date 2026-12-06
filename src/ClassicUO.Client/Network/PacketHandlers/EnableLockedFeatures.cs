@@ -19,12 +19,6 @@ internal static class EnableLockedFeatures
 
         world.ClientLockedFeatures.SetFlags(flags);
 
-        world.ChatManager.ChatIsEnabled = world.ClientLockedFeatures.Flags.HasFlag(
-            LockedFeatureFlags.T2A
-        )
-            ? ChatStatus.Enabled
-            : 0;
-
         BodyConvFlags bcFlags = 0;
         if (flags.HasFlag(LockedFeatureFlags.UOR))
             bcFlags |= BodyConvFlags.Anim1 | BodyConvFlags.Anim2;
