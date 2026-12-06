@@ -15,7 +15,11 @@ namespace ClassicUO.Game.Managers
         }
 
         public readonly Dictionary<string, ChatChannel> Channels = new Dictionary<string, ChatChannel>();
-        public ChatStatus ChatIsEnabled;
+        /// <summary>
+        /// Always <see cref="ChatStatus.Disabled"/>: the UO Chat system is turned off for this shard, so the client
+        /// never opens a chat session, shows the chat window, or treats a leading comma as a chat command.
+        /// </summary>
+        public ChatStatus ChatIsEnabled => ChatStatus.Disabled;
         public string CurrentChannelName = string.Empty;
 
         private static readonly string[] _messages =

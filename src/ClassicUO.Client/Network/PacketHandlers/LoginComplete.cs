@@ -22,7 +22,6 @@ internal static class LoginComplete
             LoginGump.Instance?.Dispose();
 
             GameActions.RequestMobileStatus(world, world.Player);
-            AsyncNetClient.Socket.Send_OpenChat("");
 
             AsyncNetClient.Socket.Send_SkillsRequest(world.Player);
             ObjectActionQueue.Instance.Enqueue(ObjectActionQueueItem.DoubleClick(world.Player | 0x8000_0000), ActionPriority.UseItem);
