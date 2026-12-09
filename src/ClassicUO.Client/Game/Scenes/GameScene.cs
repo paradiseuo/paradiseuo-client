@@ -267,9 +267,6 @@ namespace ClassicUO.Game.Scenes
             EnhancedMapManager.Instance.Start();
             if(ProfileManager.CurrentProfile.EnableCaveBorder)
                 StaticFilters.ApplyCaveTileBorder();
-
-            if (ProfileManager.CurrentProfile.VoiceRecognitionEnabled)
-                VoiceRecognitionManager.Instance.InitializeAsync(ProfileManager.CurrentProfile.VoiceModelPath, startListeningAfter: true);
         }
 
         private void ChatOnMessageReceived(object sender, MessageEventArgs e)

@@ -253,7 +253,6 @@ namespace ClassicUO
 
             Audio.Initialize();
 
-            VoiceRecognitionManager.Instance.TextRecognized += OnVoiceTextRecognized;
 
             Settings.GlobalSettings.Encryption = (byte)AsyncNetClient.Load(UO.FileManager.Version, (EncryptionType)Settings.GlobalSettings.Encryption);
 
@@ -267,27 +266,6 @@ namespace ClassicUO
             Console.WriteLine("                             READY");
             Console.WriteLine("|--------------------------------------------------------------|");
 #endif
-        }
-
-        private void OnVoiceTextRecognized(string text)
-        {
-            // VoiceRecognitionManager raises this on its own audio-processing thread, but the chat
-            // control measures text through FontStashSharp when text is appended - its caches are
-            // not thread-safe, so mutating the UI off the main thread corrupts them and crashes.
-            MainThreadQueue.InvokeOnMainThread(() =>
-            {
-                SystemChatControl chat = UIManager.SystemChat;
-                if (chat == null || chat.IsDisposed)
-                    return;
-
-                if (!chat.IsActive)
-                {
-                    chat.IsActive = true;
-                    chat.SetFocus();
-                }
-
-                chat.TextBoxControl.AppendText(text);
-            });
         }
 
         private void LoadPlugins()
@@ -311,7 +289,6 @@ namespace ClassicUO
             Audio?.StopMusic();
             Audio?.StopSounds();
             Audio?.StopAmbientSound();
-            VoiceRecognitionManager.Instance.Dispose();
 
             if (_pluginsInitialized)
                 Plugin.OnClosing();

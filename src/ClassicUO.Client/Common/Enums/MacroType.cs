@@ -108,7 +108,7 @@ public enum MacroType
     UseType,
     CastMasterySpell,
     ToggleAutoLoot,
-    ToggleVoiceRecognition,
+    REMOVED4,
     SetLastTarget,
     ToggleAutoWalk,
     ToggleBandageAgent,
