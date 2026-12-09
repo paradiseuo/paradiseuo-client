@@ -16,7 +16,6 @@ public static class SoundsTab
 
     private static OptionFragment GetSection()
     {
-
         string playRainSound = TazLang.Get("sound_play_rain", "Play rain sound");
 
         return OptionsUi.Vertical(
