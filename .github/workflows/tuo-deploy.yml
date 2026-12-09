@@ -126,6 +126,18 @@ jobs:
           (cd "$dest" && find . -type f ! -name manifest.txt | cut -c3- | sort > manifest.txt)
           echo "Bundled $(wc -l < "$dest/manifest.txt") marker files"
 
+      # Each zip carries only its own platform's native libraries: x64 for Windows, lib64 for Linux.
+      - name: Remove other platforms' native libraries
+        shell: bash
+        run: |
+          out="${{ env.CUO_OUTPUT_PATH }}"
+          rm -rf "$out/osx" "$out/osx-arm"
+          if [[ "${{ matrix.rid }}" == win-* ]]; then
+            rm -rf "$out/lib64"
+          else
+            rm -rf "$out/x64"
+          fi
+
       - name: Zip all builds
         shell: bash
         run: |
