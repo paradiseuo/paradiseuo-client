@@ -43,22 +43,14 @@ jobs:
   build:
     needs: wait
     runs-on: ${{ matrix.os }}
-    # macOS is optional: GitHub often has no macOS runner free, and no players use it.
-    # fail-fast is off so a macOS failure never cancels the Windows and Linux builds.
-    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: windows-latest
             rid: win-x64
-            optional: false
           - os: ubuntu-latest
             rid: linux-x64
-            optional: false
-          - os: macos-latest
-            rid: osx-arm64
-            optional: true
     outputs:
       rid: ${{ matrix.rid }}
       release_notes: ${{ steps.release_notes.outputs.RELEASE_NOTES }}
@@ -159,7 +151,7 @@ jobs:
             # Use PowerShell Compress-Archive for Windows
             pwsh -Command "Compress-Archive -Path * -DestinationPath ../${{ matrix.rid }}.zip -Force"
           else
-            # Linux and macOS
+            # Linux
             zip -r ../${{ matrix.rid }}.zip .
           fi
 
@@ -213,8 +205,7 @@ jobs:
 
 
   upload:
-    # always() lets this run when the optional macOS build failed or was cancelled.
-    # The required-zips check below still stops the release if Windows or Linux is missing.
+    # The required-zips check below stops the release if Windows or Linux is missing.
     # needs.wait.result keeps a run that was superseded during its wait from reaching this job.
     if: ${{ always() && needs.wait.result == 'success' }}
     runs-on: ubuntu-latest
