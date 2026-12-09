@@ -115,9 +115,6 @@ namespace ClassicUO.Configuration
         [JsonIgnore] public string CharacterName { get; set => SetProperty(ref field, value); }
         [JsonIgnore] public uint Serial { get; set => SetProperty(ref field, value); }
 
-        // voice recognition
-        public bool VoiceRecognitionEnabled { get; set => SetProperty(ref field, value); } = false;
-        public string VoiceModelPath { get; set => SetProperty(ref field, value); } = string.Empty;
 
         // sounds
         [Obsolete("Remove after 10/8/26")]

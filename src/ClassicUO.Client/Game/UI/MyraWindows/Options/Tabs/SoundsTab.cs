@@ -16,8 +16,6 @@ public static class SoundsTab
 
     private static OptionFragment GetSection()
     {
-        Profile profile = ProfileManager.CurrentProfile;
-
         string playRainSound = TazLang.Get("sound_play_rain", "Play rain sound");
 
         return OptionsUi.Vertical(
@@ -73,38 +71,11 @@ public static class SoundsTab
                 TazLang.Get("mog_sound_backgroundmusic"),
                 new Accessor<bool>(() => ProfileManager.GlobalSettings.ReproduceSoundsInBackground),
                 search: new SearchMetadata(TazLang.Get("mog_sound_backgroundmusic"), Keywords: [TazLang.Get("mog_kw_background"), TazLang.Get("mog_kw_music")])
-            ),
-            Option.Spacer(),
-            OptionsUi.VisualContainer(
-                new VisualContainerProps { LabelText = TazLang.Get("mog_soundtab_voicetotext") },
-                Option.Button(
-                    TazLang.Get("mog_soundtab_createvoicebutton"),
-                    OnCreateVoiceButtonClick,
-                    new SearchMetadata(TazLang.Get("mog_soundtab_createvoicebutton"), Keywords: [TazLang.Get("mog_kw_voice")])
-                ),
-                Option.InputField(
-                    TazLang.Get("mog_tazuo_voicemodelpath"),
-                    new Accessor<string>(() => profile.VoiceModelPath, s => profile.VoiceModelPath = s),
-                    TazLang.Get("mog_tazuo_voicemodelpathtooltip"),
-                    new SearchMetadata(TazLang.Get("mog_tazuo_voicemodelpath"), Keywords: [TazLang.Get("mog_kw_voice"), TazLang.Get("mog_kw_model")])
-                )
             )
         ).WithSearch(new SearchMetadata(
             TazLang.Get("mog_soundtab_label"),
             [TazLang.Get("mog_kw_sound"), TazLang.Get("mog_kw_audio")],
             [TazLang.Get("mog_kw_sound"), TazLang.Get("mog_kw_audio"), TazLang.Get("mog_kw_music"), TazLang.Get("mog_kw_volume")])
         );
-    }
-
-    private static void OnCreateVoiceButtonClick()
-    {
-
-        var macroManager = MacroManager.TryGetMacroManager(World.Instance);
-        if (macroManager == null)
-            return;
-
-        var macro = Macro.CreateFastMacro(TazLang.Get("mog_tazuo_voicetoggle"), MacroType.ToggleVoiceRecognition, MacroSubType.MSC_NONE);
-        macroManager.PushToBack(macro);
-        UIManager.Add(new MacroButtonGump(World.Instance, macro, Mouse.Position.X, Mouse.Position.Y));
     }
 }
