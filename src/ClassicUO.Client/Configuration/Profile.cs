@@ -457,17 +457,17 @@ namespace ClassicUO.Configuration
         public bool WorldMapShowSextantCoordinates { get; set => SetProperty(ref field, value); } = false;
         public int WorldMapSextantBaseX { get; set => SetProperty(ref field, value); } = 1323;
         public int WorldMapSextantBaseY { get; set => SetProperty(ref field, value); } = 1624;
-        public bool WorldMapShowMobiles { get; set => SetProperty(ref field, value); } = true;
+        public bool WorldMapShowMobiles { get; set => SetProperty(ref field, value); } = false;
         public bool WorldMapShowPlayerName { get; set => SetProperty(ref field, value); } = true;
-        public bool WorldMapShowPlayerBar { get; set => SetProperty(ref field, value); } = true;
+        public bool WorldMapShowPlayerBar { get; set => SetProperty(ref field, value); } = false;
         public bool WorldMapShowGroupName { get; set => SetProperty(ref field, value); } = true;
-        public bool WorldMapShowGroupBar { get; set => SetProperty(ref field, value); } = true;
+        public bool WorldMapShowGroupBar { get; set => SetProperty(ref field, value); } = false;
         public bool WorldMapShowMarkers { get; set => SetProperty(ref field, value); } = true;
-        public bool WorldMapShowMarkersNames { get; set => SetProperty(ref field, value); } = true;
+        public bool WorldMapShowMarkersNames { get; set => SetProperty(ref field, value); } = false;
         public bool WorldMapShowMultis { get; set => SetProperty(ref field, value); } = true;
         public string WorldMapHiddenMarkerFiles { get; set => SetProperty(ref field, value); } = string.Empty;
         public string WorldMapHiddenZoneFiles { get; set => SetProperty(ref field, value); } = string.Empty;
-        public bool WorldMapShowGridIfZoomed { get; set => SetProperty(ref field, value); } = true;
+        public bool WorldMapShowGridIfZoomed { get; set => SetProperty(ref field, value); } = false;
         public bool WorldMapAllowPositionalTarget { get; set => SetProperty(ref field, value); } = true;
 
         public int WebMapServerPort { get; set; } = 8088;
