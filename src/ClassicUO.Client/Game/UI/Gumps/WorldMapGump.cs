@@ -877,20 +877,35 @@ public class WorldMapGump : ResizableGump
     #endregion
 
 
+    /// <summary>
+    /// Converts a tile offset from the map center into a screen pixel offset from the map's on-screen center.
+    /// </summary>
+    /// <remarks>
+    /// The result is the pixel containing the tile's center, matching how the map texture is placed in
+    /// the map draw. It's floored after scaling and rotating, not truncated: truncation rounds toward
+    /// zero, which moved everything left of or above the center by up to a pixel when zoomed out, where a
+    /// pixel spans several tiles.
+    /// </remarks>
+    /// <param name="x">Tile offset on the X axis.</param>
+    /// <param name="y">Tile offset on the Y axis.</param>
+    /// <param name="zoom">Screen pixels per tile.</param>
+    /// <param name="dist">Rotation in eighths of a turn, applied when <paramref name="angle" /> isn't 0.</param>
+    /// <param name="angle">0 for an unrotated map; any other value rotates by <paramref name="dist" />.</param>
+    /// <returns>The pixel offset from the map's on-screen center.</returns>
     private Point RotatePoint(int x, int y, float zoom, int dist, float angle = 45f)
     {
-        x = (int)(x * zoom);
-        y = (int)(y * zoom);
+        double scaledX = x * (double)zoom;
+        double scaledY = y * (double)zoom;
 
         if (angle == 0.0f)
         {
-            return new Point(x, y);
+            return new Point((int)Math.Floor(scaledX), (int)Math.Floor(scaledY));
         }
 
         double cos = Math.Cos(dist * Math.PI / 4.0);
         double sin = Math.Sin(dist * Math.PI / 4.0);
 
-        return new Point((int)Math.Round(cos * x - sin * y), (int)Math.Round(sin * x + cos * y));
+        return new Point((int)Math.Floor(cos * scaledX - sin * scaledY), (int)Math.Floor(sin * scaledX + cos * scaledY));
     }
 
     private void AdjustPosition
@@ -2566,13 +2581,17 @@ public class WorldMapGump : ResizableGump
         int gWidth = Width - 8;
         int gHeight = Height - 8;
 
-        int centerX = _center.X + 1;
-        int centerY = _center.Y + 1;
+        int centerX = _center.X;
+        int centerY = _center.Y;
 
         int size = (int)Math.Max(gWidth * 1.75f, gHeight * 1.75f);
 
         int size_zoom = (int)(size / Zoom);
         int size_zoom_half = size_zoom >> 1;
+
+        // Drawn at exactly Zoom pixels per tile; `size` itself would stretch the texture slightly whenever
+        // size / Zoom isn't whole, drifting it away from the markers toward the edges.
+        int destSize = (int)Math.Ceiling(size_zoom * Zoom);
 
         int halfWidth = gWidth >> 1;
         int halfHeight = gHeight >> 1;
@@ -2620,8 +2639,8 @@ public class WorldMapGump : ResizableGump
                 (
                     gX + halfWidth,
                     gY + halfHeight,
-                    size,
-                    size
+                    destSize,
+                    destSize
                 );
 
                 var srcRect = new Rectangle
@@ -2632,10 +2651,12 @@ public class WorldMapGump : ResizableGump
                     size_zoom
                 );
 
+                // Pivot on the center of the _center tile, so each tile's center lands where RotatePoint
+                // puts that tile's markers, players, and paths.
                 var origin = new Vector2
                 (
-                    srcRect.Width / 2f,
-                    srcRect.Height / 2f
+                    size_zoom_half + 0.5f,
+                    size_zoom_half + 0.5f
                 );
 
                 batcher.Draw
