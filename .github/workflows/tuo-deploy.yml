@@ -264,10 +264,14 @@ jobs:
           echo "Waiting for GitHub API to propagate deletion..."
           sleep 15
 
+      # The launcher reads this every minute to spot a new client without spending GitHub API requests.
+      - name: Write version file
+        run: echo "${{ needs.build.outputs.version }}" > zips/version.txt
+
       - name: Upload all zips to release
         uses: ncipollo/release-action@v1.16.0
         with:
-          artifacts: "zips/*.zip"
+          artifacts: "zips/*.zip,zips/version.txt"
           name: 'v${{ needs.build.outputs.version }}'
           body: |
             ${{ env.UPLOAD_BODY }}
