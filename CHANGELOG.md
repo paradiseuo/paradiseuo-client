@@ -2,6 +2,9 @@
 All notable changes to the ParadiseUO client are recorded here.
 
 ---
+## 12/11/26
+* ***Change:*** The world map's "Show Your Name" and "Show Group Name" are off by default for new characters
+
 ## 12/04/26
 * ***Change:*** When a launcher update is out, the Play button turns into Update Launcher, then Restart Launcher. With Auto install updates on, the update downloads by itself
 

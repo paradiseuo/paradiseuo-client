@@ -108,7 +108,7 @@ public class WorldMapGump : ResizableGump
     private bool _showSextantCoordinates;
     private bool _showMouseCoordinates;
     private bool _showGroupBar = true;
-    private bool _showGroupName = true;
+    private bool _showGroupName;
     private bool _showMarkerIcons = true;
     private bool _showMarkerNames = true;
     private bool _showMarkers = true;
@@ -118,7 +118,7 @@ public class WorldMapGump : ResizableGump
     private bool _showMultis = true;
     private bool _showPartyMembers = true;
     private bool _showPlayerBar = true;
-    private bool _showPlayerName = true;
+    private bool _showPlayerName;
     private bool _showResurrectionWaypoints = true;
     private int _zoomIndex = 4;
     private bool _showGridIfZoomed = true;
