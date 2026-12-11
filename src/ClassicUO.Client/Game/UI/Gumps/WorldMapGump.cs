@@ -2581,8 +2581,9 @@ public class WorldMapGump : ResizableGump
         int gWidth = Width - 8;
         int gHeight = Height - 8;
 
-        int centerX = _center.X;
-        int centerY = _center.Y;
+        // The map texture has a 1-pixel border (OFFSET_PIX_HALF in Map's PNG builder), so tile X is texel X + 1.
+        int centerX = _center.X + 1;
+        int centerY = _center.Y + 1;
 
         int size = (int)Math.Max(gWidth * 1.75f, gHeight * 1.75f);
 
