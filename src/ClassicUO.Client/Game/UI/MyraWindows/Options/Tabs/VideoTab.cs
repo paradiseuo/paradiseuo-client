@@ -411,44 +411,46 @@ public static class VideoTab
     {
         Profile profile = ProfileManager.CurrentProfile;
 
+        // Paradise has no day/night cycle, only server-set darkness (dungeons), so the light overrides stay hidden.
+        // Profile marks them [JsonIgnore]; restore both together.
         return OptionsUi.Vertical(
-            Option.Checkbox(
-                TazLang.Get("mog_videotab_lighting_altlights"),
-                new Accessor<bool>(() => profile.UseAlternativeLights),
-                search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_altlights"), Keywords: [TazLang.Get("mog_kw_alt"), TazLang.Get("mog_kw_light")])
-            ),
-            OptionsUi.CheckBoxGroup(
-                new PropertyBinder(
-                    new Accessor<bool>(() => profile.UseCustomLightLevel, b =>
-                    {
-                        profile.UseCustomLightLevel = b;
-                        UpdateLight();
-                    }),
-                    TazLang.Get("mog_videotab_lighting_customllevel")
-                ),
-                Option.Slider(
-                    TazLang.Get("mog_videotab_lighting_level"),
-                    0,
-                    0x1E,
-                    new Accessor<float>(() => 0x1E - profile.LightLevel, f =>
-                    {
-                        profile.LightLevel = (byte)(0x1E - (int)f);
-                        UpdateLight();
-                    }),
-                    search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_level"), Keywords: [TazLang.Get("mog_kw_level")])
-                ),
-                Option.ComboBox(
-                    TazLang.Get("mog_videotab_lighting_lighttype"),
-                    new Accessor<int>(() => profile.LightLevelType),
-                    [TazLang.Get("mog_videotab_lighting_lighttype_absolute"), TazLang.Get("mog_videotab_lighting_lighttype_minimum")],
-                    search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_lighttype"), Keywords: [TazLang.Get("mog_kw_type")])
-                )
-            ).WithSearch(new SearchMetadata(TazLang.Get("mog_videotab_lighting_label"), Tags: [TazLang.Get("mog_kw_light")], Keywords: [TazLang.Get("mog_kw_custom")])),
-            Option.Checkbox(
-                TazLang.Get("mog_videotab_lighting_darknight"),
-                new Accessor<bool>(() => profile.UseDarkNights),
-                search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_darknight"), Keywords: [TazLang.Get("mog_kw_dark"), TazLang.Get("mog_kw_night")])
-            ),
+            // Option.Checkbox(
+                // TazLang.Get("mog_videotab_lighting_altlights"),
+                // new Accessor<bool>(() => profile.UseAlternativeLights),
+                // search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_altlights"), Keywords: [TazLang.Get("mog_kw_alt"), TazLang.Get("mog_kw_light")])
+            // ),
+            // OptionsUi.CheckBoxGroup(
+                // new PropertyBinder(
+                    // new Accessor<bool>(() => profile.UseCustomLightLevel, b =>
+                    // {
+                        // profile.UseCustomLightLevel = b;
+                        // UpdateLight();
+                    // }),
+                    // TazLang.Get("mog_videotab_lighting_customllevel")
+                // ),
+                // Option.Slider(
+                    // TazLang.Get("mog_videotab_lighting_level"),
+                    // 0,
+                    // 0x1E,
+                    // new Accessor<float>(() => 0x1E - profile.LightLevel, f =>
+                    // {
+                        // profile.LightLevel = (byte)(0x1E - (int)f);
+                        // UpdateLight();
+                    // }),
+                    // search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_level"), Keywords: [TazLang.Get("mog_kw_level")])
+                // ),
+                // Option.ComboBox(
+                    // TazLang.Get("mog_videotab_lighting_lighttype"),
+                    // new Accessor<int>(() => profile.LightLevelType),
+                    // [TazLang.Get("mog_videotab_lighting_lighttype_absolute"), TazLang.Get("mog_videotab_lighting_lighttype_minimum")],
+                    // search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_lighttype"), Keywords: [TazLang.Get("mog_kw_type")])
+                // )
+            // ).WithSearch(new SearchMetadata(TazLang.Get("mog_videotab_lighting_label"), Tags: [TazLang.Get("mog_kw_light")], Keywords: [TazLang.Get("mog_kw_custom")])),
+            // Option.Checkbox(
+                // TazLang.Get("mog_videotab_lighting_darknight"),
+                // new Accessor<bool>(() => profile.UseDarkNights),
+                // search: new SearchMetadata(TazLang.Get("mog_videotab_lighting_darknight"), Keywords: [TazLang.Get("mog_kw_dark"), TazLang.Get("mog_kw_night")])
+            // ),
             Option.Checkbox(
                 TazLang.Get("mog_videotab_lighting_coloredlight"),
                 new Accessor<bool>(() => profile.UseColoredLights),
@@ -466,21 +468,21 @@ public static class VideoTab
             )
         ).WithSearch(new SearchMetadata(TazLang.Get("mog_videotab_lighting_label"), Tags: [TazLang.Get("mog_kw_light")]));
 
-        void UpdateLight()
-        {
-            if (profile.UseCustomLightLevel)
-            {
-                World.Instance.Light.Overall = profile.LightLevelType == 1
-                    ? Math.Min(World.Instance.Light.RealOverall, profile.LightLevel)
-                    : profile.LightLevel;
-                World.Instance.Light.Personal = 0;
-            }
-            else
-            {
-                World.Instance.Light.Overall = World.Instance.Light.RealOverall;
-                World.Instance.Light.Personal = World.Instance.Light.RealPersonal;
-            }
-        }
+        // void UpdateLight()
+        // {
+            // if (profile.UseCustomLightLevel)
+            // {
+                // World.Instance.Light.Overall = profile.LightLevelType == 1
+                    // ? Math.Min(World.Instance.Light.RealOverall, profile.LightLevel)
+                    // : profile.LightLevel;
+                // World.Instance.Light.Personal = 0;
+            // }
+            // else
+            // {
+                // World.Instance.Light.Overall = World.Instance.Light.RealOverall;
+                // World.Instance.Light.Personal = World.Instance.Light.RealPersonal;
+            // }
+        // }
     }
 
     private static IOptionSource GetShadowSubTabContent()
@@ -512,7 +514,7 @@ public static class VideoTab
     {
         Profile profile = ProfileManager.CurrentProfile;
 
-        string disableGargAnim = TazLang.Get("disable_gargoyle_flying_animation", "Disable gargoyle flying animation");
+        // string disableGargAnim = TazLang.Get("disable_gargoyle_flying_animation", "Disable gargoyle flying animation");
         string mobileDepthSlice = TazLang.Get("mobile_depth_slice_step", "Character wall clipping (lower = less feet through walls)");
 
         return OptionsUi.Vertical(
@@ -602,11 +604,12 @@ public static class VideoTab
                     search: new SearchMetadata(TazLang.Get("mog_general_cottype"), Keywords: [TazLang.Get("mog_kw_cot"), TazLang.Get("mog_kw_type")])
                 )
             ).WithSearch(new SearchMetadata(TazLang.Get("mog_videotab_misc_label"), [TazLang.Get("mog_kw_misc")], [TazLang.Get("mog_kw_cot"), TazLang.Get("mog_kw_circle")])),
-            Option.Checkbox(
-                disableGargAnim,
-                new Accessor<bool>(() => profile.DisableGargoyleFlyingAnimation),
-                search: new SearchMetadata(disableGargAnim, Keywords: [TazLang.Get("mog_kw_gargoyle"), TazLang.Get("mog_kw_flying"), TazLang.Get("mog_kw_animation")])
-            ),
+            // Hidden: T2A has no gargoyles.
+            // Option.Checkbox(
+                // disableGargAnim,
+                // new Accessor<bool>(() => profile.DisableGargoyleFlyingAnimation),
+                // search: new SearchMetadata(disableGargAnim, Keywords: [TazLang.Get("mog_kw_gargoyle"), TazLang.Get("mog_kw_flying"), TazLang.Get("mog_kw_animation")])
+            // ),
             Option.Slider(
                 mobileDepthSlice,
                 0,
