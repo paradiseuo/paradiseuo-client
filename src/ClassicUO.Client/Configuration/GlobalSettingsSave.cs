@@ -80,12 +80,6 @@ namespace ClassicUO.Configuration
         public int SystemChatMaxWidth { get; set => SetProperty(ref field, value); } = 320;
 
         /// <summary>
-        /// When true, world map markers render at full visibility on every zoom level instead of
-        /// degrading to a small dot (or disappearing) when zoomed out past their ZoomIndex.
-        /// </summary>
-        public bool AlwaysShowWorldMapMarkers { get; set => SetProperty(ref field, value); } = true;
-
-        /// <summary>
         /// Only applies when there is only 1 server available
         /// </summary>
         public bool SkipServerSelection { get; set => SetProperty(ref field, value); } = true;
