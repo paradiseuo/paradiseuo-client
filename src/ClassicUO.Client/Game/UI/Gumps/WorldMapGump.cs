@@ -112,7 +112,6 @@ public class WorldMapGump : ResizableGump
     private bool _showMarkerIcons = true;
     private bool _showMarkerNames = true;
     private bool _showMarkers = true;
-    private bool _alwaysShowMarkers;
     private bool _showCorpse = true;
     private bool _showMobiles = true;
     private bool _showMultis = true;
@@ -269,7 +268,6 @@ public class WorldMapGump : ResizableGump
         _showMarkers = ProfileManager.CurrentProfile.WorldMapShowMarkers;
         _showMultis = ProfileManager.CurrentProfile.WorldMapShowMultis;
         _showMarkerNames = ProfileManager.CurrentProfile.WorldMapShowMarkersNames;
-        _alwaysShowMarkers = ProfileManager.GlobalSettings?.AlwaysShowWorldMapMarkers ?? false;
 
 
         _hiddenMarkerFiles = string.IsNullOrEmpty(ProfileManager.CurrentProfile.WorldMapHiddenMarkerFiles) ? new List<string>() : ProfileManager.CurrentProfile.WorldMapHiddenMarkerFiles.Split(',').ToList();
@@ -314,10 +312,6 @@ public class WorldMapGump : ResizableGump
         ProfileManager.CurrentProfile.WorldMapShowMarkers = _showMarkers;
         ProfileManager.CurrentProfile.WorldMapShowMultis = _showMultis;
         ProfileManager.CurrentProfile.WorldMapShowMarkersNames = _showMarkerNames;
-        if (ProfileManager.GlobalSettings != null)
-        {
-            ProfileManager.GlobalSettings.AlwaysShowWorldMapMarkers = _alwaysShowMarkers;
-        }
 
         ProfileManager.CurrentProfile.WorldMapHiddenMarkerFiles = string.Join(",", _hiddenMarkerFiles);
         ProfileManager.CurrentProfile.WorldMapHiddenZoneFiles = string.Join(",", _hiddenZoneFiles);
@@ -359,7 +353,6 @@ public class WorldMapGump : ResizableGump
         _options.Clear();
 
         _options["show_all_markers"] = new ContextMenuItemEntry(TazLang.Get("show_all_markers"), () => { _showMarkers = !_showMarkers; SaveSettings(); }, true, _showMarkers);
-        _options["always_show_markers"] = new ContextMenuItemEntry(TazLang.Get("always_show_markers"), () => { _alwaysShowMarkers = !_alwaysShowMarkers; SaveSettings(); }, true, _alwaysShowMarkers);
         _options["show_marker_names"] = new ContextMenuItemEntry(TazLang.Get("show_marker_names"), () => { _showMarkerNames = !_showMarkerNames; SaveSettings(); }, true, _showMarkerNames);
         _options["show_marker_icons"] = new ContextMenuItemEntry(TazLang.Get("show_marker_icons"), () => { _showMarkerIcons = !_showMarkerIcons; SaveSettings(); }, true, _showMarkerIcons);
         _options["flip_map"] = new ContextMenuItemEntry(TazLang.Get("flip_map"), () =>
@@ -716,7 +709,6 @@ public class WorldMapGump : ResizableGump
         markersEntry.Add(new ContextMenuItemEntry(TazLang.Get("map_import_map_file", "Import Map File"), ImportMapFile));
 
         markersEntry.Add(_options["show_all_markers"]);
-        markersEntry.Add(_options["always_show_markers"]);
         markersEntry.Add(new ContextMenuItemEntry(""));
         markersEntry.Add(_options["show_marker_names"]);
         markersEntry.Add(_options["show_marker_icons"]);
@@ -1262,6 +1254,9 @@ public class WorldMapGump : ResizableGump
         public List<WMapMarker> Markers { get; set; }
         public bool Hidden { get; set; }
         public bool IsEditable { get; set; }
+
+        /// <summary>Lowest zoom index at which the file's markers are drawn at all.</summary>
+        public int MinZoomIndex { get; set; }
     }
 
     private class CurLoader
@@ -1976,9 +1971,20 @@ public class WorldMapGump : ResizableGump
 
         _markerFiles.Clear();
 
+        MarkerZoomRules zoomRules = MarkerZoomRules.Load(BundledMarkers.FolderPath);
+
         foreach (string mapFile in mapFiles)
-            if (!string.IsNullOrWhiteSpace(mapFile) && File.Exists(mapFile))
-                _markerFiles.Add(LoadMarkerFile(mapFile));
+        {
+            if (string.IsNullOrWhiteSpace(mapFile) || !File.Exists(mapFile))
+                continue;
+
+            WMapMarkerFile markerFile = LoadMarkerFile(mapFile);
+
+            if (IsBundledMarkerFile(mapFile))
+                ApplyBundledZoom(markerFile, zoomRules);
+
+            _markerFiles.Add(markerFile);
+        }
 
         BuildContextMenu();
 
@@ -1990,6 +1996,32 @@ public class WorldMapGump : ResizableGump
         _mapMarkersLoaded = true;
 
         GameActions.Print(World, string.Format(TazLang.Get("world_map_markers_loaded0"), count), 0x2A);
+    }
+
+    /// <summary>
+    /// Tells whether a marker file ships with the client, as opposed to one the player added.
+    /// </summary>
+    /// <param name="mapFilePath">Full path of the marker file.</param>
+    /// <returns><c>true</c> when the file sits directly in the bundled markers folder.</returns>
+    private static bool IsBundledMarkerFile(string mapFilePath) =>
+        string.Equals(
+            Path.GetFullPath(Path.GetDirectoryName(mapFilePath) ?? string.Empty),
+            Path.GetFullPath(BundledMarkers.FolderPath),
+            StringComparison.OrdinalIgnoreCase
+        );
+
+    /// <summary>
+    /// Gates a bundled file by its group's zoom rule and clears its markers' own zoom gating, so the file shows as
+    /// full icons from its rule's zoom on and not at all below it.
+    /// </summary>
+    /// <param name="markerFile">A marker file loaded from the bundled markers folder.</param>
+    /// <param name="zoomRules">The bundled zoom rules.</param>
+    private static void ApplyBundledZoom(WMapMarkerFile markerFile, MarkerZoomRules zoomRules)
+    {
+        markerFile.MinZoomIndex = zoomRules.GetMinZoomIndex(markerFile.Name);
+
+        foreach (WMapMarker marker in markerFile.Markers)
+            marker.ZoomIndex = 0;
     }
 
     /// <summary>
@@ -2740,7 +2772,7 @@ public class WorldMapGump : ResizableGump
 
             foreach (WMapMarkerFile file in _markerFiles)
             {
-                if (file.Hidden)
+                if (file.Hidden || _zoomIndex < file.MinZoomIndex)
                 {
                     continue;
                 }
@@ -3286,9 +3318,8 @@ public class WorldMapGump : ResizableGump
 
         // A marker's ZoomIndex is the minimum zoom at which it becomes fully visible;
         // below that it degrades to a small dot (or is skipped entirely when its color
-        // is transparent). "Always show markers" overrides the gating so markers render
-        // at every zoom level.
-        bool zoomGated = _zoomIndex < marker.ZoomIndex && !_alwaysShowMarkers;
+        // is transparent). Bundled markers carry 0 and are gated per file instead.
+        bool zoomGated = _zoomIndex < marker.ZoomIndex;
 
         if (zoomGated && marker.Color == Color.Transparent)
         {
@@ -3320,7 +3351,7 @@ public class WorldMapGump : ResizableGump
             return false;
         }
 
-        bool showMarkerName = _showMarkerNames && !string.IsNullOrEmpty(marker.Name) && (_zoomIndex > 5 || _alwaysShowMarkers);
+        bool showMarkerName = _showMarkerNames && !string.IsNullOrEmpty(marker.Name);
         bool drawSingleName = false;
 
         if (zoomGated || !_showMarkerIcons || marker.MarkerIcon == null)

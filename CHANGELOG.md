@@ -2,6 +2,10 @@
 All notable changes to the ParadiseUO client are recorded here.
 
 ---
+## 12/11/26
+* ***New:*** Zoomed all the way out, the world map shows only towns, dungeons, connectors, and moongates. Which marker groups show at which zoom comes with the markers
+* ***Change:*** "Always show markers at any zoom" is removed, and the client's own markers no longer shrink to dots when zoomed out. Marker names follow "Show marker names" at every zoom
+
 ## 12/04/26
 * ***Change:*** When a launcher update is out, the Play button turns into Update Launcher, then Restart Launcher. With Auto install updates on, the update downloads by itself
 
