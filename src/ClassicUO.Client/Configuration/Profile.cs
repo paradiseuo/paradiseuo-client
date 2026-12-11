@@ -281,7 +281,7 @@ namespace ClassicUO.Configuration
         public bool RunWithMovementKeys { get; set => SetProperty(ref field, value); } = true;
         public bool HoldDownKeyTab { get; set => SetProperty(ref field, value); }
         public bool HoldShiftForContext { get; set => SetProperty(ref field, value); } = false;
-        public bool HoldShiftToSplitStack { get; set => SetProperty(ref field, value); } = false;
+        public bool HoldShiftToSplitStack { get; set => SetProperty(ref field, value); } = true;
 
         // general
         [JsonConverter(typeof(Point2Converter))] public Point WindowClientBounds { get; set => SetProperty(ref field, value); } = new Point(600, 480);
@@ -295,12 +295,12 @@ namespace ClassicUO.Configuration
         [JsonConverter(typeof(Point2Converter))] public Point TopbarGumpPosition { get; set => SetProperty(ref field, value); } = new Point(0, 0);
         public bool TopbarGumpIsMinimized { get; set => SetProperty(ref field, value); }
         public bool TopbarGumpIsDisabled { get; set => SetProperty(ref field, value); }
-        public bool UseAlternativeLights { get; set => SetProperty(ref field, value); }
-        public bool UseCustomLightLevel { get; set => SetProperty(ref field, value); }
+        [JsonIgnore] public bool UseAlternativeLights { get; set => SetProperty(ref field, value); }
+        [JsonIgnore] public bool UseCustomLightLevel { get; set => SetProperty(ref field, value); }
         public byte LightLevel { get; set => SetProperty(ref field, value); }
         public int LightLevelType { get; set => SetProperty(ref field, value); } // 0 = absolute, 1 = minimum
         public bool UseColoredLights { get; set => SetProperty(ref field, value); } = true;
-        public bool UseDarkNights { get; set => SetProperty(ref field, value); }
+        [JsonIgnore] public bool UseDarkNights { get; set => SetProperty(ref field, value); }
         public int CloseHealthBarType { get; set => SetProperty(ref field, value); } = 2; // 0 = none, 1 == not exists, 2 == is dead
         public bool ActivateChatAfterEnter { get; set => SetProperty(ref field, value); } = true;
         public bool ActivateChatAdditionalButtons { get; set => SetProperty(ref field, value); } = true;
@@ -348,7 +348,7 @@ namespace ClassicUO.Configuration
         public bool DragSelectAsAnchor { get; set => SetProperty(ref field, value); } = false;
         public string LastActiveNameOverheadOption { get; set => SetProperty(ref field, value); } = "All";
         public bool NameOverheadToggled { get; set => SetProperty(ref field, value); } = false;
-        public bool ShowTargetRangeIndicator { get; set => SetProperty(ref field, value); }
+        public bool ShowTargetRangeIndicator { get; set => SetProperty(ref field, value); } = true;
         public bool PartyInviteGump { get; set => SetProperty(ref field, value); } = true;
         public bool CustomBarsToggled { get; set => SetProperty(ref field, value); }
         public bool CBBlackBGToggled { get; set => SetProperty(ref field, value); }
