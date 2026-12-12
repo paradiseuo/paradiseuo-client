@@ -1,0 +1,94 @@
+name: Markers-Deploy
+
+# Ships a map markers change without rebuilding the client: downloads the current release zips,
+# swaps in the markers from paradiseuo-markers main, and republishes them under a new version.
+# The version adds a fourth number to the release's own (v26.1212.62 becomes v26.1212.62.1, then .2),
+# so open launchers see a newer client. The next TUO-Deploy goes back to three numbers, which is newer still.
+# Run it by hand after merging a markers pull request. A change to the client itself still needs TUO-Deploy.
+
+on:
+  workflow_dispatch:
+
+env:
+  TAG_NAME: "ParadiseUO-AutoBuild"
+
+permissions:
+  contents: write
+
+# Shares TUO-Deploy's publish group, so this never edits the release while a full deploy is publishing it.
+concurrency:
+  group: tuo-deploy-publish
+  cancel-in-progress: false
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repack script
+        uses: actions/checkout@v6
+        with:
+          ref: 'main'
+          sparse-checkout: .github/scripts
+
+      - name: Check out map markers
+        uses: actions/checkout@v6
+        with:
+          repository: paradiseuo/paradiseuo-markers
+          path: markers-src
+
+      # Same rules as TUO-Deploy's "Bundle map markers" step; keep the two in step.
+      - name: Bundle map markers
+        shell: bash
+        run: |
+          dest="markers-bundle"
+          mkdir -p "$dest/MapIcons"
+          find markers-src -maxdepth 1 -type f \( -iname '*.map' -o -name 'ZoomLevels.txt' \) -exec cp {} "$dest/" \;
+          if [ -d markers-src/MapIcons ]; then
+            find markers-src/MapIcons -maxdepth 1 -type f -exec cp {} "$dest/MapIcons/" \;
+          fi
+          (cd "$dest" && find . -type f ! -name manifest.txt | cut -c3- | sort > manifest.txt)
+          echo "Bundled $(wc -l < "$dest/manifest.txt") marker files"
+
+      - name: Download the current release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p zips
+          gh release download "$TAG_NAME" -R "$GITHUB_REPOSITORY" -D zips -p 'win-x64.zip' -p 'linux-x64.zip' -p 'version.txt'
+          ls -l zips
+
+      - name: Compute version
+        shell: bash
+        run: |
+          OLD="$(tr -d '[:space:]' < zips/version.txt)"
+          IFS=. read -r a b c d <<< "$OLD"
+          if [ -z "$c" ]; then
+            echo "Unexpected release version: $OLD"
+            exit 1
+          fi
+          if [ -z "$d" ]; then NEW="$a.$b.$c.1"; else NEW="$a.$b.$c.$((d + 1))"; fi
+          echo "Release $OLD becomes $NEW"
+          echo "OLD=$OLD" >> "$GITHUB_ENV"
+          echo "VERSION=$NEW" >> "$GITHUB_ENV"
+
+      - name: Swap the markers into both zips
+        run: |
+          for rid in win-x64 linux-x64; do
+            python3 .github/scripts/repack_markers.py "zips/$rid.zip" markers-bundle "$VERSION"
+          done
+          echo "$VERSION" > zips/version.txt
+
+      # The zips go first and version.txt last: open launchers read version.txt every minute,
+      # so by the time they see the new version, the new zips are already in place.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MARKERS_SHA="$(git -C markers-src rev-parse --short HEAD)"
+          gh release upload "$TAG_NAME" -R "$GITHUB_REPOSITORY" --clobber zips/win-x64.zip zips/linux-x64.zip
+          gh release edit "$TAG_NAME" -R "$GITHUB_REPOSITORY" --title "v$VERSION" \
+            --notes "$(gh release view "$TAG_NAME" -R "$GITHUB_REPOSITORY" --json body --jq .body)
+
+          # Map markers update ($VERSION)
+          Markers from paradiseuo-markers $MARKERS_SHA, repacked into v$OLD without rebuilding the client."
+          gh release upload "$TAG_NAME" -R "$GITHUB_REPOSITORY" --clobber zips/version.txt
