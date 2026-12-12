@@ -2,6 +2,9 @@
 All notable changes to the ParadiseUO client are recorded here.
 
 ---
+## 12/12/26
+* ***Fix:*** Text in gumps and other wrapped text no longer runs past the edge of its box. Spaces were counted narrower when wrapping lines than when drawing them
+
 ## 12/11/26
 * ***New:*** Zoomed all the way out, the world map shows only towns, dungeons, connectors, and moongates. Which marker groups show at which zoom comes with the markers
 * ***Change:*** "Always show markers at any zoom" is removed, and the client's own markers no longer shrink to dots when zoomed out. Marker names follow "Show marker names" at every zoom

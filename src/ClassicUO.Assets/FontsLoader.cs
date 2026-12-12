@@ -186,6 +186,15 @@ namespace ClassicUO.Assets
 
         private static FontCharacterDataUnicode _nullChar = new FontCharacterDataUnicode();
 
+        /// <summary>
+        /// Width a character takes up when wrapping Unicode text. A space is drawn <see cref="UNICODE_SPACE_WIDTH"/>
+        /// wide whatever its glyph says, so wrapping must count it the same way or lines run past their box.
+        /// </summary>
+        private static int UnicodeLayoutWidth(ref FontCharacterDataUnicode character, char c)
+        {
+            return c == ' ' ? UNICODE_SPACE_WIDTH : character.OffsetX + character.Width + 1;
+        }
+
         private ref FontCharacterDataUnicode GetCharUni(byte font, char c)
         {
             int index = (int)c; /*((int)c & 0xFFFFF) - 0x20*/;
@@ -1389,7 +1398,7 @@ namespace ClassicUO.Assets
                     continue;
                 }
 
-                int charWidth = @char.OffsetX + @char.Width + 1;
+                int charWidth = UnicodeLayoutWidth(ref @char, si);
                 int charHeight = @char.OffsetY + @char.Height;
 
                 if (si == ' ')
@@ -2316,7 +2325,7 @@ namespace ClassicUO.Assets
                 }
 
                 int solidWidth = htmlData[i].Flags & UOFONT_SOLID;
-                int charWidth = @char.OffsetX + @char.Width + 1;
+                int charWidth = UnicodeLayoutWidth(ref @char, si);
                 int charHeight = @char.OffsetY + @char.Height;
 
                 if (ptr.Width + readWidth + charWidth + solidWidth > width || si == '\n')
